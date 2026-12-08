@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class NewMonoBehaviourScript : MonoBehaviour
+public class BossMovement : MonoBehaviour
 {
     [Header("Player")]
     [SerializeField] Transform player;

@@ -16,18 +16,28 @@ public class BossSmashAttack : MonoBehaviour
     [Header("Effects")]
     [SerializeField] GameObject warningPrefab;
 
+    [Header("Recovery")]
+    [SerializeField] BossCoreExposure coreExposure;
+    [SerializeField] BossMovement bossMovement;
+    [SerializeField] BossPlasmaAttack plasmaAttack;
+    [SerializeField] BossShockwaveAttack shockwaveAttack;
+
     bool isAttacking;
     float nextAttackTime;
+    public bool IsAttacking => isAttacking;
 
     void Update()
     {
         if (player == null || isAttacking)
             return;
+        if (plasmaAttack.IsAttacking ||
+    shockwaveAttack.IsAttacking)
+            return;
 
-        float distance = Vector3.Distance(
-            transform.position,
-            player.position
-        );
+        Vector3 difference = player.position - transform.position;
+        difference.y = 0f;
+
+        float distance = difference.magnitude;
 
         if (distance <= attackRange &&
             Time.time >= nextAttackTime)
@@ -39,6 +49,7 @@ public class BossSmashAttack : MonoBehaviour
     IEnumerator PerformSmash()
     {
         isAttacking = true;
+        bossMovement.enabled = false;
 
         // Choose where the attack will land.
         Vector3 attackPosition = player.position;
@@ -84,6 +95,12 @@ public class BossSmashAttack : MonoBehaviour
         {
             Destroy(warning);
         }
+
+        // Expose the energy core during recovery.
+        yield return StartCoroutine(coreExposure.ExposeCore());
+
+        // Resume normal behavior.
+        bossMovement.enabled = true;
 
         nextAttackTime = Time.time + attackCooldown;
         isAttacking = false;

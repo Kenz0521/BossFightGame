@@ -7,6 +7,10 @@ public class PlayerHealth : MonoBehaviour
     float currentHealth;
     bool isDead;
 
+    public float CurrentHealth => currentHealth;
+    public float MaxHealth => maxHealth;
+    public bool IsDead => isDead;
+
     void Start()
     {
         currentHealth = maxHealth;
@@ -31,6 +35,7 @@ public class PlayerHealth : MonoBehaviour
     void Die()
     {
         isDead = true;
+
         Debug.Log("Player has been defeated!");
     }
 }
